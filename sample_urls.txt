@@ -1,0 +1,6 @@
+# Sample URLs for Testing
+# One URL per line, comments start with #
+
+https://www.python.org
+https://flask.palletsprojects.com
+https://www.crummy.com/software/BeautifulSoup

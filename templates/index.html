@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Crawler - Extract Contact & Team Info</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/config.css') }}">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation"></div>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Left Panel - Input -->
+        <div class="left-panel">
+            <!-- Header -->
+            <header class="header">
+                <h1>🕷️ Web Crawler</h1>
+                <p>Extract contact details, about info, and team members from any website</p>
+            </header>
+
+            <!-- Input Card -->
+            <div class="input-card">
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active" data-tab="paste">
+                        <span class="tab-icon">📝</span> Paste URLs
+                    </button>
+                    <button class="tab" data-tab="upload">
+                        <span class="tab-icon">📤</span> Upload File
+                    </button>
+                </div>
+
+                <!-- Paste URLs Tab -->
+                <div id="paste-tab" class="tab-content active">
+                    <textarea id="urls-textarea" class="url-textarea"
+                        placeholder="https://example.com&#10;https://another-site.org/about&#10;https://company-portfolio.net"></textarea>
+
+                    <!-- AI Enrichment Option -->
+                    <label class="ai-checkbox">
+                        <input type="checkbox" id="enable-ai-paste">
+                        <span class="ai-icon">🤖</span>
+                        <div class="ai-content">
+                            <span class="ai-text">Enable AI Enrichment</span>
+                            <span class="ai-hint">(Extracts business name, type, services, key people)</span>
+                        </div>
+                    </label>
+
+                    <!-- Crawler Configuration -->
+                    <div class="config-section">
+                        <button type="button" class="config-toggle" onclick="toggleConfig('paste')">
+                            <span class="config-icon">⚙️</span>
+                            <span>Crawler Settings</span>
+                            <span class="toggle-arrow">▼</span>
+                        </button>
+
+                        <div class="config-content" id="config-paste" style="display: none;">
+                            <div class="config-group">
+                                <label class="config-label">Quick Presets:</label>
+                                <select class="config-preset" id="preset-paste" onchange="applyPreset('paste')">
+                                    <option value="">Full (All Features) - Recommended</option>
+                                    <option value="minimal">Minimal (Fast - Basic Only)</option>
+                                    <option value="lead_generation">Lead Generation (Contact Focus)</option>
+                                    <option value="research">Research (Analysis Focus)</option>
+                                </select>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="config-group-title">📞 Enhanced Contact</label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_messaging_apps" data-tab="paste"
+                                        checked>
+                                    <span>Messaging Apps (WhatsApp, Telegram)</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_business_hours" data-tab="paste"
+                                        checked>
+                                    <span>Business Hours</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="detect_contact_forms" data-tab="paste" checked>
+                                    <span>Contact Forms</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_video_call_links" data-tab="paste"
+                                        checked>
+                                    <span>Video Links (Zoom, Meet)</span>
+                                </label>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="config-group-title">✅ Data Validation</label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="validate_emails" data-tab="paste" checked>
+                                    <span>Validate Emails (DNS)</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="validate_phones" data-tab="paste" checked>
+                                    <span>Validate Phones</span>
+                                </label>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="config-group-title">📊 Structured Data</label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_schema_org" data-tab="paste" checked>
+                                    <span>Schema.org</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_opengraph" data-tab="paste" checked>
+                                    <span>OpenGraph</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_twitter_cards" data-tab="paste" checked>
+                                    <span>Twitter Cards</span>
+                                </label>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="config-group-title">🚀 Advanced</label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="detect_industry" data-tab="paste" checked>
+                                    <span>Industry Detection</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="detect_language" data-tab="paste" checked>
+                                    <span>Language Detection</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="score_data_quality" data-tab="paste" checked>
+                                    <span>Quality Scoring</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_company_info" data-tab="paste" checked>
+                                    <span>Company Info</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="submit-urls" class="btn-primary">
+                        <span class="btn-icon">🚀</span> Start Crawling
+                    </button>
+                </div>
+
+                <!-- Upload File Tab -->
+                <div id="upload-tab" class="tab-content">
+                    <div class="file-upload">
+                        <input type="file" id="file-input" class="file-input" accept=".txt,.csv">
+                        <label for="file-input" class="file-label">
+                            <span class="file-icon">📁</span>
+                            <span class="file-text">Click or drag file here</span>
+                        </label>
+                    </div>
+
+                    <!-- AI Enrichment Option -->
+                    <label class="ai-checkbox">
+                        <input type="checkbox" id="enable-ai-upload">
+                        <span class="ai-icon">🤖</span>
+                        <div class="ai-content">
+                            <span class="ai-text">Enable AI Enrichment</span>
+                            <span class="ai-hint">(Extracts business name, type, services, key people)</span>
+                        </div>
+                    </label>
+
+                    <!-- Crawler Configuration -->
+                    <div class="config-section">
+                        <button type="button" class="config-toggle" onclick="toggleConfig('upload')">
+                            <span class="config-icon">⚙️</span>
+                            <span>Crawler Settings</span>
+                            <span class="toggle-arrow">▼</span>
+                        </button>
+
+                        <div class="config-content" id="config-upload" style="display: none;">
+                            <div class="config-group">
+                                <label class="config-label">Quick Presets:</label>
+                                <select class="config-preset" id="preset-upload" onchange="applyPreset('upload')">
+                                    <option value="">Full (All Features) - Recommended</option>
+                                    <option value="minimal">Minimal (Fast - Basic Only)</option>
+                                    <option value="lead_generation">Lead Generation (Contact Focus)</option>
+                                    <option value="research">Research (Analysis Focus)</option>
+                                </select>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="config-group-title">📞 Enhanced Contact</label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_messaging_apps" data-tab="upload"
+                                        checked>
+                                    <span>Messaging Apps (WhatsApp, Telegram)</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_business_hours" data-tab="upload"
+                                        checked>
+                                    <span>Business Hours</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="detect_contact_forms" data-tab="upload" checked>
+                                    <span>Contact Forms</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_video_call_links" data-tab="upload"
+                                        checked>
+                                    <span>Video Links (Zoom, Meet)</span>
+                                </label>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="config-group-title">✅ Data Validation</label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="validate_emails" data-tab="upload" checked>
+                                    <span>Validate Emails (DNS)</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="validate_phones" data-tab="upload" checked>
+                                    <span>Validate Phones</span>
+                                </label>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="config-group-title">📊 Structured Data</label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_schema_org" data-tab="upload" checked>
+                                    <span>Schema.org</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_opengraph" data-tab="upload" checked>
+                                    <span>OpenGraph</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_twitter_cards" data-tab="upload"
+                                        checked>
+                                    <span>Twitter Cards</span>
+                                </label>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="config-group-title">🚀 Advanced</label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="detect_industry" data-tab="upload" checked>
+                                    <span>Industry Detection</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="detect_language" data-tab="upload" checked>
+                                    <span>Language Detection</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="score_data_quality" data-tab="upload" checked>
+                                    <span>Quality Scoring</span>
+                                </label>
+                                <label class="config-checkbox">
+                                    <input type="checkbox" data-config="extract_company_info" data-tab="upload" checked>
+                                    <span>Company Info</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="submit-file" class="btn-primary">
+                        <span class="btn-icon">📤</span> Upload & Crawl
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div id="progress-section" class="progress-section">
+                <div class="progress-label">
+                    <span id="progress-text">0 / 0 (0%)</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div id="current-url" class="current-url">
+                    Initializing...
+                </div>
+                <button id="stop-crawl" class="btn-stop">
+                    <span class="btn-icon">⏹️</span> Stop Crawling
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Panel - Results -->
+        <div class="right-panel">
+            <div class="results-header">
+                <div class="results-title">
+                    <h2>📊 Results</h2>
+                    <p id="results-summary">No results yet</p>
+                </div>
+                <div class="download-buttons">
+                    <button id="download-json" class="btn-download btn-json" disabled>
+                        <span class="btn-icon">📄</span> JSON
+                    </button>
+                    <button id="download-csv" class="btn-download btn-csv" disabled>
+                        <span class="btn-icon">📊</span> CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-content">
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">🔍</div>
+                    <h3>No Results Yet</h3>
+                    <p>Start crawling websites to see results here</p>
+                </div>
+
+                <div id="results-table-container" class="results-table-container">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>URL</th>
+                                <th>Status</th>
+                                <th>Emails</th>
+                                <th>Phones</th>
+                                <th>Social Media</th>
+                                <th>Team Members</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-table-body">
+                            <!-- Results will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
